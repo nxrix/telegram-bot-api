@@ -121,6 +121,7 @@ const getManagedBotToken = tg("getManagedBotToken");
 const replaceManagedBotToken = tg("replaceManagedBotToken");
 const getManagedBotAccessSettings = tg("getManagedBotAccessSettings");
 const setManagedBotAccessSettings = tg("setManagedBotAccessSettings");
+const setMySettings = tg("setMySettings");
 const setMyCommands = tg("setMyCommands");
 const deleteMyCommands = tg("deleteMyCommands");
 const getMyCommands = tg("getMyCommands");
@@ -321,6 +322,7 @@ root.TelegramBotAPI = {
   replaceManagedBotToken,
   getManagedBotAccessSettings,
   setManagedBotAccessSettings,
+  setMySettings,
   setMyCommands,
   deleteMyCommands,
   getMyCommands,

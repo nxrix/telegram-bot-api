@@ -33,23 +33,23 @@ const fileUrl = (filePath) => `${api}/file/bot${botToken}/${filePath}`;
  * @param {Object} params
  * @param {number} [params.offset] - Identifier of the first update to be returned. Must be greater by one than the highest among the identifiers of previously received updates. By default, updates starting with the earliest unconfirmed update are returned. An update is considered confirmed as soon as getUpdates is called with an offset higher than its update_id. The negative offset can be specified to retrieve updates starting from -offset update from the end of the updates queue. All previous updates will be forgotten.
  * @param {number} [params.limit] - Limits the number of updates to be retrieved. Values between 1-100 are accepted. Defaults to 100.
- * @param {number} [params.timeout] - Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive, short polling should be used for testing purposes only.
+ * @param {number} [params.timeout] - Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive; short polling should be used for testing purposes only.
  * @param {string[]} [params.allowed_updates] - A JSON-serialized list of the update types you want your bot to receive. For example, specify ["message", "edited_channel_post", "callback_query"] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member, message_reaction, and message_reaction_count (default). If not specified, the previous setting will be used.Please note that this parameter doesn't affect updates created before the call to getUpdates, so unwanted updates may be received for a short period of time.
  */
 const getUpdates = tg("getUpdates");
 
 /**
- * Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, will return an object with the url field empty.
+ * Use this method to get the current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, it will return an object with the url field empty.
  */
 const getWebhookInfo = tg("getWebhookInfo");
 
 /**
- * A simple method for testing your bot's authentication token. Requires no parameters. Returns basic information about the bot in form of a User object.
+ * A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object.
  */
 const getMe = tg("getMe");
 
 /**
- * Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally, otherwise there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log in back to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
+ * Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
  */
 const logOut = tg("logOut");
 
@@ -179,12 +179,12 @@ const sendPhoto = tg("sendPhoto");
  * @param {number} [params.direct_messages_topic_id] - Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
  * @param {EphemeralMessageParameters} [params.ephemeral_message_parameters] - A JSON-serialized object containing the parameters of the ephemeral message to send
  * @param {InputFile|string} params.live_photo - Live photo video to send. The video must be no longer than 10 seconds and must not exceed 10 MB in size. Pass a file_id as String to send a video that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
- * @param {InputFile|string} params.photo - The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
- * @param {string} [params.caption] - Video caption (may also be used when resending videos by file_id), 0-1024 characters after entities parsing
- * @param {string} [params.parse_mode] - Mode for parsing entities in the video caption. See formatting options for more details.
+ * @param {InputFile|string} params.photo - The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
+ * @param {string} [params.caption] - Live photo caption (may also be used when resending live photos by file_id), 0-1024 characters after entities parsing
+ * @param {string} [params.parse_mode] - Mode for parsing entities in the live photo caption. See formatting options for more details.
  * @param {MessageEntity[]} [params.caption_entities] - A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
  * @param {boolean} [params.show_caption_above_media] - Pass True if the caption must be shown above the message media
- * @param {boolean} [params.has_spoiler] - Pass True if the video needs to be covered with a spoiler animation
+ * @param {boolean} [params.has_spoiler] - Pass True if the live photo needs to be covered with a spoiler animation
  * @param {boolean} [params.disable_notification] - Sends the message silently. Users will receive a notification with no sound.
  * @param {boolean} [params.protect_content] - Protects the contents of the sent message from forwarding and saving
  * @param {boolean} [params.allow_paid_broadcast] - Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
@@ -196,7 +196,7 @@ const sendPhoto = tg("sendPhoto");
 const sendLivePhoto = tg("sendLivePhoto");
 
 /**
- * Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size, this limit may be changed in the future. For sending voice messages, use the sendVoice method instead.
+ * Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future. For sending voice messages, use the sendVoice method instead.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message will be sent
  * @param {number|string} [params.chat_id] - Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
@@ -210,7 +210,7 @@ const sendLivePhoto = tg("sendLivePhoto");
  * @param {number} [params.duration] - Duration of the audio in seconds
  * @param {string} [params.performer] - Performer
  * @param {string} [params.title] - Track name
- * @param {InputFile|string} [params.thumbnail] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+ * @param {InputFile|string} [params.thumbnail] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
  * @param {boolean} [params.disable_notification] - Sends the message silently. Users will receive a notification with no sound.
  * @param {boolean} [params.protect_content] - Protects the contents of the sent message from forwarding and saving
  * @param {boolean} [params.allow_paid_broadcast] - Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
@@ -222,7 +222,7 @@ const sendLivePhoto = tg("sendLivePhoto");
 const sendAudio = tg("sendAudio");
 
 /**
- * Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future.
+ * Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message will be sent
  * @param {number|string} [params.chat_id] - Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
@@ -230,7 +230,7 @@ const sendAudio = tg("sendAudio");
  * @param {number} [params.direct_messages_topic_id] - Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
  * @param {EphemeralMessageParameters} [params.ephemeral_message_parameters] - A JSON-serialized object containing the parameters of the ephemeral message to send
  * @param {InputFile|string} params.document - File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files »
- * @param {InputFile|string} [params.thumbnail] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+ * @param {InputFile|string} [params.thumbnail] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
  * @param {string} [params.caption] - Document caption (may also be used when resending documents by file_id), 0-1024 characters after entities parsing
  * @param {string} [params.parse_mode] - Mode for parsing entities in the document caption. See formatting options for more details.
  * @param {MessageEntity[]} [params.caption_entities] - A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
@@ -246,7 +246,7 @@ const sendAudio = tg("sendAudio");
 const sendDocument = tg("sendDocument");
 
 /**
- * Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size, this limit may be changed in the future.
+ * Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message will be sent
  * @param {number|string} [params.chat_id] - Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
@@ -257,7 +257,7 @@ const sendDocument = tg("sendDocument");
  * @param {number} [params.duration] - Duration of sent video in seconds
  * @param {number} [params.width] - Video width
  * @param {number} [params.height] - Video height
- * @param {InputFile|string} [params.thumbnail] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+ * @param {InputFile|string} [params.thumbnail] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
  * @param {InputFile|string} [params.cover] - Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
  * @param {number} [params.start_timestamp] - Start timestamp for the video in the message
  * @param {string} [params.caption] - Video caption (may also be used when resending videos by file_id), 0-1024 characters after entities parsing
@@ -277,7 +277,7 @@ const sendDocument = tg("sendDocument");
 const sendVideo = tg("sendVideo");
 
 /**
- * Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed in the future.
+ * Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message will be sent
  * @param {number|string} [params.chat_id] - Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
@@ -288,8 +288,8 @@ const sendVideo = tg("sendVideo");
  * @param {number} [params.duration] - Duration of sent animation in seconds
  * @param {number} [params.width] - Animation width
  * @param {number} [params.height] - Animation height
- * @param {InputFile|string} [params.thumbnail] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
- * @param {string} [params.caption] - Animation caption (may also be used when resending animation by file_id), 0-1024 characters after entities parsing
+ * @param {InputFile|string} [params.thumbnail] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+ * @param {string} [params.caption] - Animation caption (may also be used when resending animations by file_id), 0-1024 characters after entities parsing
  * @param {string} [params.parse_mode] - Mode for parsing entities in the animation caption. See formatting options for more details.
  * @param {MessageEntity[]} [params.caption_entities] - A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
  * @param {boolean} [params.show_caption_above_media] - Pass True if the caption must be shown above the message media
@@ -305,7 +305,7 @@ const sendVideo = tg("sendVideo");
 const sendAnimation = tg("sendAnimation");
 
 /**
- * Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.
+ * Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message will be sent
  * @param {number|string} [params.chat_id] - Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
@@ -328,7 +328,7 @@ const sendAnimation = tg("sendAnimation");
 const sendVoice = tg("sendVoice");
 
 /**
- * Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent Message is returned.
+ * Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message will be sent
  * @param {number|string} [params.chat_id] - Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
@@ -338,7 +338,7 @@ const sendVoice = tg("sendVoice");
  * @param {InputFile|string} params.video_note - Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files ». Sending video notes by a URL is currently unsupported.
  * @param {number} [params.duration] - Duration of sent video in seconds
  * @param {number} [params.length] - Video width and height, i.e. diameter of the video message
- * @param {InputFile|string} [params.thumbnail] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+ * @param {InputFile|string} [params.thumbnail] - Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
  * @param {boolean} [params.disable_notification] - Sends the message silently. Users will receive a notification with no sound.
  * @param {boolean} [params.protect_content] - Protects the contents of the sent message from forwarding and saving
  * @param {boolean} [params.allow_paid_broadcast] - Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
@@ -375,7 +375,7 @@ const sendVideoNote = tg("sendVideoNote");
 const sendWidget = tg("sendWidget");
 
 /**
- * Use this method to send again a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
+ * Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target supergroup in the format @username
  * @param {number} [params.message_thread_id] - Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
@@ -403,7 +403,7 @@ const sendSharedWidget = tg("sendSharedWidget");
  * @param {number} [params.direct_messages_topic_id] - Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
  * @param {number} params.star_count - The number of Telegram Stars that must be paid to buy access to the media; 1-25000
  * @param {InputPaidMedia[]} params.media - A JSON-serialized Array describing the media to be sent; up to 10 items
- * @param {string} [params.payload] - Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes.
+ * @param {string} [params.payload] - Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes.
  * @param {string} [params.caption] - Media caption, 0-1024 characters after entities parsing
  * @param {string} [params.parse_mode] - Mode for parsing entities in the media caption. See formatting options for more details.
  * @param {MessageEntity[]} [params.caption_entities] - A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
@@ -418,7 +418,7 @@ const sendSharedWidget = tg("sendSharedWidget");
 const sendPaidMedia = tg("sendPaidMedia");
 
 /**
- * Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
+ * Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message will be sent
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
@@ -434,7 +434,7 @@ const sendPaidMedia = tg("sendPaidMedia");
 const sendMediaGroup = tg("sendMediaGroup");
 
 /**
- * Use this method to send point on the map. On success, the sent Message is returned.
+ * Use this method to send a point on the map. On success, the sent Message is returned.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message will be sent
  * @param {number|string} [params.chat_id] - Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
@@ -518,7 +518,7 @@ const sendContact = tg("sendContact");
  * @param {boolean} [params.is_anonymous] - True, if the poll needs to be anonymous, defaults to True
  * @param {string} [params.type] - Poll type, “quiz” or “regular”, defaults to “regular”
  * @param {boolean} [params.allows_multiple_answers] - Pass True if the poll allows multiple answers, defaults to False
- * @param {boolean} [params.allows_revoting] - Pass True if the poll allows to change chosen answer options, defaults to False for quizzes and to True for regular polls
+ * @param {boolean} [params.allows_revoting] - Pass True if the poll allows changing the chosen answer options, defaults to False for quizzes and to True for regular polls
  * @param {boolean} [params.shuffle_options] - Pass True if the poll options must be shown in random order
  * @param {boolean} [params.allow_adding_options] - Pass True if answer options can be added to the poll after creation; not supported for anonymous polls and quizzes
  * @param {boolean} [params.hide_results_until_closes] - Pass True if poll results must be shown only after the poll closes
@@ -650,7 +650,7 @@ const getFile = tg("getFile");
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target group or username of the target supergroup or channel in the format @username
  * @param {number} params.user_id - Unique identifier of the target user
- * @param {number} [params.until_date] - Date when the user will be unbanned; Unix time. If user is banned for more than 366 days or less than 30 seconds from the current time they are considered to be banned forever. Applied for supergroups and channels only.
+ * @param {number} [params.until_date] - Date when the user will be unbanned; Unix time. If the user is banned for more than 366 days or less than 30 seconds from the current time, they are considered to be banned forever. Applied for supergroups and channels only.
  * @param {boolean} [params.revoke_messages] - Pass True to delete all messages from the chat for the user that is being removed. If False, the user will be able to see messages in the group that were sent before the user was removed. Always True for supergroups and channels.
  */
 const banChatMember = tg("banChatMember");
@@ -671,7 +671,7 @@ const unbanChatMember = tg("unbanChatMember");
  * @param {number} params.user_id - Unique identifier of the target user
  * @param {ChatPermissions} params.permissions - A JSON-serialized object for new user permissions
  * @param {boolean} [params.use_independent_chat_permissions] - Pass True if chat permissions are set independently. Otherwise, the can_send_other_messages and can_add_web_page_previews permissions will imply the can_send_messages, can_send_audios, can_send_documents, can_send_photos, can_send_videos, can_send_video_notes, and can_send_voice_notes permissions; the can_send_polls permission will imply the can_send_messages permission.
- * @param {number} [params.until_date] - Date when restrictions will be lifted for the user; Unix time. If user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.
+ * @param {number} [params.until_date] - Date when restrictions will be lifted for the user; Unix time. If the user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.
  */
 const restrictChatMember = tg("restrictChatMember");
 
@@ -686,7 +686,7 @@ const restrictChatMember = tg("restrictChatMember");
  * @param {boolean} [params.can_manage_video_chats] - Pass True if the administrator can manage video chats
  * @param {boolean} [params.can_restrict_members] - Pass True if the administrator can restrict, ban or unban chat members, or access supergroup statistics. For backward compatibility, defaults to True for promotions of channel administrators.
  * @param {boolean} [params.can_promote_members] - Pass True if the administrator can add new administrators with a subset of their own privileges or demote administrators that they have promoted, directly or indirectly (promoted by administrators that were appointed by him)
- * @param {boolean} [params.can_change_info] - Pass True if the administrator can change chat title, photo and other settings
+ * @param {boolean} [params.can_change_info] - Pass True if the administrator can change the chat title, photo and other settings
  * @param {boolean} [params.can_invite_users] - Pass True if the administrator can invite new users to the chat
  * @param {boolean} [params.can_post_stories] - Pass True if the administrator can post stories to the chat
  * @param {boolean} [params.can_edit_stories] - Pass True if the administrator can edit stories posted by other users, post stories to the chat page, pin chat stories, and access the chat's story archive
@@ -736,7 +736,7 @@ const banChatSenderChat = tg("banChatSenderChat");
 const unbanChatSenderChat = tg("unbanChatSenderChat");
 
 /**
- * Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator rights. Returns True on success.
+ * Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator right. Returns True on success.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target supergroup in the format @username
  * @param {ChatPermissions} params.permissions - A JSON-serialized object for new default chat permissions
@@ -752,7 +752,7 @@ const setChatPermissions = tg("setChatPermissions");
 const exportChatInviteLink = tg("exportChatInviteLink");
 
 /**
- * Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as ChatInviteLink object.
+ * Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target channel in the format @username
  * @param {string} [params.name] - Invite link name; 0-32 characters
@@ -775,7 +775,7 @@ const createChatInviteLink = tg("createChatInviteLink");
 const editChatInviteLink = tg("editChatInviteLink");
 
 /**
- * Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator rights. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
+ * Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator right. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target channel chat or username of the target channel in the format @username
  * @param {string} [params.name] - Invite link name; 0-32 characters
@@ -785,7 +785,7 @@ const editChatInviteLink = tg("editChatInviteLink");
 const createChatSubscriptionInviteLink = tg("createChatSubscriptionInviteLink");
 
 /**
- * Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator rights. Returns the edited invite link as a ChatInviteLink object.
+ * Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator right. Returns the edited invite link as a ChatInviteLink object.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target channel in the format @username
  * @param {string} params.invite_link - The invite link to edit
@@ -794,7 +794,7 @@ const createChatSubscriptionInviteLink = tg("createChatSubscriptionInviteLink");
 const editChatSubscriptionInviteLink = tg("editChatSubscriptionInviteLink");
 
 /**
- * Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as ChatInviteLink object.
+ * Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a ChatInviteLink object.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier of the target chat or username of the target channel in the format @username
  * @param {string} params.invite_link - The invite link to revoke
@@ -971,7 +971,7 @@ const getForumTopicIconStickers = tg("getForumTopicIconStickers");
 const createForumTopic = tg("createForumTopic");
 
 /**
- * Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+ * Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target supergroup in the format @username
  * @param {number} params.message_thread_id - Unique identifier for the target message thread of the forum topic
@@ -981,7 +981,7 @@ const createForumTopic = tg("createForumTopic");
 const editForumTopic = tg("editForumTopic");
 
 /**
- * Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+ * Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target supergroup in the format @username
  * @param {number} params.message_thread_id - Unique identifier for the target message thread of the forum topic
@@ -989,7 +989,7 @@ const editForumTopic = tg("editForumTopic");
 const closeForumTopic = tg("closeForumTopic");
 
 /**
- * Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the topic. Returns True on success.
+ * Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target supergroup in the format @username
  * @param {number} params.message_thread_id - Unique identifier for the target message thread of the forum topic
@@ -997,7 +997,7 @@ const closeForumTopic = tg("closeForumTopic");
 const reopenForumTopic = tg("reopenForumTopic");
 
 /**
- * Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_delete_messages administrator rights. Returns True on success.
+ * Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_delete_messages administrator right. Returns True on success.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target supergroup in the format @username
  * @param {number} params.message_thread_id - Unique identifier for the target message thread of the forum topic
@@ -1013,7 +1013,7 @@ const deleteForumTopic = tg("deleteForumTopic");
 const unpinAllForumTopicMessages = tg("unpinAllForumTopicMessages");
 
 /**
- * Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.
+ * Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target supergroup in the format @username
  * @param {string} params.name - New topic name, 1-128 characters
@@ -1021,28 +1021,28 @@ const unpinAllForumTopicMessages = tg("unpinAllForumTopicMessages");
 const editGeneralForumTopic = tg("editGeneralForumTopic");
 
 /**
- * Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.
+ * Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target supergroup in the format @username
  */
 const closeGeneralForumTopic = tg("closeGeneralForumTopic");
 
 /**
- * Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. The topic will be automatically unhidden if it was hidden. Returns True on success.
+ * Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically unhidden if it was hidden. Returns True on success.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target supergroup in the format @username
  */
 const reopenGeneralForumTopic = tg("reopenGeneralForumTopic");
 
 /**
- * Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. The topic will be automatically closed if it was open. Returns True on success.
+ * Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically closed if it was open. Returns True on success.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target supergroup in the format @username
  */
 const hideGeneralForumTopic = tg("hideGeneralForumTopic");
 
 /**
- * Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success.
+ * Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target supergroup in the format @username
  */
@@ -1056,7 +1056,7 @@ const unhideGeneralForumTopic = tg("unhideGeneralForumTopic");
 const unpinAllGeneralForumTopicMessages = tg("unpinAllGeneralForumTopicMessages");
 
 /**
- * Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
+ * Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
  * @param {Object} params
  * @param {string} params.callback_query_id - Unique identifier for the query to be answered
  * @param {string} [params.text] - Text of the notification. If not specified, nothing will be shown to the user, 0-200 characters.
@@ -1126,6 +1126,27 @@ const getManagedBotAccessSettings = tg("getManagedBotAccessSettings");
  * @param {number[]} [params.added_user_ids] - A JSON-serialized list of up to 10 identifiers of users who will have access to the bot in addition to its owner. Ignored if is_access_restricted is False.
  */
 const setManagedBotAccessSettings = tg("setManagedBotAccessSettings");
+
+/**
+ * Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.
+ * @param {Object} params
+ * @param {boolean} [params.supports_inline_queries] - Pass True to enable inline mode for the bot or False to disable it
+ * @param {string} [params.inline_query_placeholder] - New placeholder for inline queries, which is shown in the input field after the bot's username. Pass an empty string to use the default placeholder.
+ * @param {boolean} [params.needs_inline_query_location] - Pass True to request the location of the user with every inline query to the bot or False to stop requesting it
+ * @param {number} [params.inline_feedback_share_denominator] - Denominator of the share of chosen inline results received by the bot; the bot receives 1 out of inline_feedback_share_denominator chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results.
+ * @param {boolean} [params.can_join_groups] - Pass True to allow adding the bot to groups or False to disallow it
+ * @param {boolean} [params.can_read_all_group_messages] - Pass True to disable privacy mode for the bot or False to enable it
+ * @param {boolean} [params.can_connect_to_business] - Pass True to allow connecting the bot to user accounts to manage them or False to disallow it
+ * @param {boolean} [params.can_manage_bots] - Pass True to allow creating other bots that will be controlled by the bot or False to disallow it
+ * @param {boolean} [params.supports_guest_queries] - Pass True to allow guest queries to the bot from chats it isn't a member of or False to disallow them
+ * @param {boolean} [params.supports_join_request_queries] - Pass True to allow assigning the bot to process join request queries or False to disallow it
+ * @param {boolean} [params.has_topics_enabled] - Pass True to enable forum topic mode in private chats with the bot or False to disable it
+ * @param {boolean} [params.allows_users_to_create_topics] - Pass True to allow users to create and delete topics in private chats with the bot or False to disallow it
+ * @param {boolean} [params.has_topic_sidebar] - Pass True to show topics in private chats with the bot in a sidebar or False to stop showing them in a sidebar
+ * @param {boolean} [params.can_communicate_with_bots] - Pass True to allow the bot to communicate with other bots in groups, private chats, and through business accounts or False to disallow it
+ * @param {string} [params.callback_query_mode] - Mode in which the bot receives callback queries from buttons in messages sent by the bot. Must be one of “default” (the field message is always used and contains an InaccessibleMessage if the message is inaccessible to the bot), “auto” (the field inline_message_id is used instead of the field message if the message is inaccessible to the bot; the field message can still contain an inaccessible message if the message has just been deleted), or “inline” (the field inline_message_id is always used instead of the field message).
+ */
+const setMySettings = tg("setMySettings");
 
 /**
  * Use this method to change the list of the bot's commands. See this manual for more details about bot commands. Returns True on success.
@@ -1235,7 +1256,7 @@ const setMyDefaultAdministratorRights = tg("setMyDefaultAdministratorRights");
 /**
  * Use this method to get the current default administrator rights of the bot. Returns ChatAdministratorRights on success.
  * @param {Object} params
- * @param {boolean} [params.for_channels] - Pass True to get default administrator rights of the bot in channels. Otherwise, default administrator rights of the bot for groups and supergroups will be returned.
+ * @param {boolean} [params.for_channels] - Pass True to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned.
  */
 const getMyDefaultAdministratorRights = tg("getMyDefaultAdministratorRights");
 
@@ -1299,12 +1320,12 @@ const removeUserVerification = tg("removeUserVerification");
 /**
  * Removes verification from a chat that is currently verified on behalf of the organization represented by the bot. Returns True on success.
  * @param {Object} params
- * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target bot or channel in the format @username
+ * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
  */
 const removeChatVerification = tg("removeChatVerification");
 
 /**
- * Marks incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
+ * Marks an incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
  * @param {Object} params
  * @param {string} params.business_connection_id - Unique identifier of the business connection on behalf of which to read the message
  * @param {number} params.chat_id - Unique identifier of the chat in which the message was received. The chat must have been active in the last 24 hours.
@@ -1313,7 +1334,7 @@ const removeChatVerification = tg("removeChatVerification");
 const readBusinessMessage = tg("readBusinessMessage");
 
 /**
- * Delete messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message. Returns True on success.
+ * Deletes messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message. Returns True on success.
  * @param {Object} params
  * @param {string} params.business_connection_id - Unique identifier of the business connection on behalf of which to delete the messages
  * @param {number[]} params.message_ids - A JSON-serialized list of 1-100 identifiers of messages to delete. All messages must be from the same chat. See deleteMessage for limitations on which messages can be deleted.
@@ -1321,7 +1342,7 @@ const readBusinessMessage = tg("readBusinessMessage");
 const deleteBusinessMessages = tg("deleteBusinessMessages");
 
 /**
- * Changes the first and last name of a managed business account. Requires the can_change_name business bot right. Returns True on success.
+ * Changes the first and last name of a managed business account. Requires the can_edit_name business bot right. Returns True on success.
  * @param {Object} params
  * @param {string} params.business_connection_id - Unique identifier of the business connection
  * @param {string} params.first_name - The new value of the first name for the business account; 1-64 characters
@@ -1330,7 +1351,7 @@ const deleteBusinessMessages = tg("deleteBusinessMessages");
 const setBusinessAccountName = tg("setBusinessAccountName");
 
 /**
- * Changes the username of a managed business account. Requires the can_change_username business bot right. Returns True on success.
+ * Changes the username of a managed business account. Requires the can_edit_username business bot right. Returns True on success.
  * @param {Object} params
  * @param {string} params.business_connection_id - Unique identifier of the business connection
  * @param {string} [params.username] - The new value of the username for the business account; 0-32 characters
@@ -1338,7 +1359,7 @@ const setBusinessAccountName = tg("setBusinessAccountName");
 const setBusinessAccountUsername = tg("setBusinessAccountUsername");
 
 /**
- * Changes the bio of a managed business account. Requires the can_change_bio business bot right. Returns True on success.
+ * Changes the bio of a managed business account. Requires the can_edit_bio business bot right. Returns True on success.
  * @param {Object} params
  * @param {string} params.business_connection_id - Unique identifier of the business connection
  * @param {string} [params.bio] - The new value of the bio for the business account; 0-140 characters
@@ -1398,7 +1419,7 @@ const transferBusinessAccountStars = tg("transferBusinessAccountStars");
  * @param {boolean} [params.exclude_unique] - Pass True to exclude unique gifts
  * @param {boolean} [params.exclude_from_blockchain] - Pass True to exclude gifts that were assigned from the TON blockchain and can't be resold or transferred in Telegram
  * @param {boolean} [params.sort_by_price] - Pass True to sort results by gift price instead of send date. Sorting is applied before pagination.
- * @param {string} [params.offset] - Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+ * @param {string} [params.offset] - Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
  * @param {number} [params.limit] - The maximum number of gifts to be returned; 1-100. Defaults to 100.
  */
 const getBusinessAccountGifts = tg("getBusinessAccountGifts");
@@ -1456,16 +1477,16 @@ const convertGiftToStars = tg("convertGiftToStars");
  * @param {string} params.business_connection_id - Unique identifier of the business connection
  * @param {string} params.owned_gift_id - Unique identifier of the regular gift that should be upgraded to a unique one
  * @param {boolean} [params.keep_original_details] - Pass True to keep the original gift text, sender and receiver in the upgraded gift
- * @param {number} [params.star_count] - The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If gift.prepaid_upgrade_star_count > 0, then pass 0, otherwise, the can_transfer_stars business bot right is required and gift.upgrade_star_count must be passed.
+ * @param {number} [params.star_count] - The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If gift.prepaid_upgrade_star_count > 0, then pass 0; otherwise, the can_transfer_stars business bot right is required and gift.upgrade_star_count must be passed.
  */
 const upgradeGift = tg("upgradeGift");
 
 /**
- * Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires can_transfer_stars business bot right if the transfer is paid. Returns True on success.
+ * Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires the can_transfer_stars business bot right if the transfer is paid. Returns True on success.
  * @param {Object} params
  * @param {string} params.business_connection_id - Unique identifier of the business connection
- * @param {string} params.owned_gift_id - Unique identifier of the regular gift that should be transferred
- * @param {number} params.new_owner_chat_id - Unique identifier of the chat which will own the gift. The chat must be active in the last 24 hours.
+ * @param {string} params.owned_gift_id - Unique identifier of the unique gift that should be transferred
+ * @param {number} params.new_owner_chat_id - Unique identifier of the chat which will own the gift. The chat must have been active in the last 24 hours.
  * @param {number} [params.star_count] - The amount of Telegram Stars that will be paid for the transfer from the business account balance. If positive, then the can_transfer_stars business bot right is required.
  */
 const transferGift = tg("transferGift");
@@ -1555,7 +1576,7 @@ const savePreparedInlineMessage = tg("savePreparedInlineMessage");
 const savePreparedKeyboardButton = tg("savePreparedKeyboardButton");
 
 /**
- * Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+ * Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message to be edited was sent
  * @param {number|string} [params.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
@@ -1565,13 +1586,13 @@ const savePreparedKeyboardButton = tg("savePreparedKeyboardButton");
  * @param {string} [params.parse_mode] - Mode for parsing entities in the message text. See formatting options for more details.
  * @param {MessageEntity[]} [params.entities] - A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
  * @param {LinkPreviewOptions} [params.link_preview_options] - Link preview generation options for the message
- * @param {InputRichMessage} [params.rich_message] - New rich content of the message; required if text isn't specified. Direct upload of new files and explicit upload of files by a URL isn't supported when an inline message is edited.
+ * @param {InputRichMessage} [params.rich_message] - New rich content of the message; required if text isn't specified. Direct upload of new files and explicit upload of files by a URL aren't supported when an inline message is edited.
  * @param {InlineKeyboardMarkup} [params.reply_markup] - A JSON-serialized object for an inline keyboard
  */
 const editMessageText = tg("editMessageText");
 
 /**
- * Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+ * Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message to be edited was sent
  * @param {number|string} [params.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
@@ -1580,13 +1601,13 @@ const editMessageText = tg("editMessageText");
  * @param {string} [params.caption] - New caption of the message, 0-1024 characters after entities parsing
  * @param {string} [params.parse_mode] - Mode for parsing entities in the message caption. See formatting options for more details.
  * @param {MessageEntity[]} [params.caption_entities] - A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
- * @param {boolean} [params.show_caption_above_media] - Pass True if the caption must be shown above the message media. Supported only for animation, photo and video messages.
+ * @param {boolean} [params.show_caption_above_media] - Pass True if the caption must be shown above the message media. Supported only for animation, live photo, paid media, photo, video and widget messages.
  * @param {InlineKeyboardMarkup} [params.reply_markup] - A JSON-serialized object for an inline keyboard
  */
 const editMessageCaption = tg("editMessageCaption");
 
 /**
- * Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with a media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+ * Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message to be edited was sent
  * @param {number|string} [params.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
@@ -1598,7 +1619,7 @@ const editMessageCaption = tg("editMessageCaption");
 const editMessageMedia = tg("editMessageMedia");
 
 /**
- * Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned.
+ * Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message to be edited was sent
  * @param {number|string} [params.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
@@ -1615,7 +1636,7 @@ const editMessageMedia = tg("editMessageMedia");
 const editMessageLiveLocation = tg("editMessageLiveLocation");
 
 /**
- * Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned, otherwise True is returned.
+ * Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, True is returned.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message to be edited was sent
  * @param {number|string} [params.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
@@ -1628,7 +1649,7 @@ const stopMessageLiveLocation = tg("stopMessageLiveLocation");
 /**
  * Use this method to edit a checklist on behalf of a connected business account. On success, the edited Message is returned.
  * @param {Object} params
- * @param {string} params.business_connection_id - Unique identifier of the business connection on behalf of which the message will be sent
+ * @param {string} params.business_connection_id - Unique identifier of the business connection on behalf of which the message to be edited was sent
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target bot in the format @username
  * @param {number} params.message_id - Unique identifier for the target message
  * @param {InputChecklist} params.checklist - A JSON-serialized object for the new checklist
@@ -1657,7 +1678,7 @@ const editMessageWidgetData = tg("editMessageWidgetData");
 const editSharedWidgetData = tg("editSharedWidgetData");
 
 /**
- * Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+ * Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
  * @param {Object} params
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message to be edited was sent
  * @param {number|string} [params.chat_id] - Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
@@ -1712,7 +1733,7 @@ const editEphemeralMessageMedia = tg("editEphemeralMessageMedia");
  * @param {string} [params.caption] - New caption of the message, 0-1024 characters after entities parsing
  * @param {string} [params.parse_mode] - Mode for parsing entities in the message caption. See formatting options for more details.
  * @param {MessageEntity[]} [params.caption_entities] - A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
- * @param {boolean} [params.show_caption_above_media] - Pass True if the caption must be shown above the message media. Supported only for animation, photo and video messages.
+ * @param {boolean} [params.show_caption_above_media] - Pass True if the caption must be shown above the message media. Supported only for animation, live photo, photo and video messages.
  * @param {InlineKeyboardMarkup} [params.reply_markup] - A JSON-serialized object for an inline keyboard
  */
 const editEphemeralMessageCaption = tg("editEphemeralMessageCaption");
@@ -1732,7 +1753,7 @@ const editEphemeralMessageReplyMarkup = tg("editEphemeralMessageReplyMarkup");
  * @param {Object} params
  * @param {number} params.chat_id - Unique identifier for the target direct messages chat
  * @param {number} params.message_id - Identifier of a suggested post message to approve
- * @param {number} [params.send_date] - Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must be not more than 2678400 seconds (30 days) in the future.
+ * @param {number} [params.send_date] - Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must not be more than 2678400 seconds (30 days) in the future.
  */
 const approveSuggestedPost = tg("approveSuggestedPost");
 
@@ -1746,7 +1767,7 @@ const approveSuggestedPost = tg("approveSuggestedPost");
 const declineSuggestedPost = tg("declineSuggestedPost");
 
 /**
- * Use this method to delete a message, including service messages, with the following limitations:- A message can only be deleted if it was sent less than 48 hours ago.- Service messages about a supergroup, channel, or forum topic creation can't be deleted.- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.- Bots can delete outgoing messages in private chats, groups, and supergroups.- Bots can delete incoming messages in private chats.- Bots granted can_post_messages permissions can delete outgoing messages in channels.- If the bot is an administrator of a group, it can delete any message there.- If the bot has can_delete_messages administrator right in a supergroup or a channel, it can delete any message there.- If the bot has can_manage_direct_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.
+ * Use this method to delete a message, including service messages, with the following limitations:- A message can only be deleted if it was sent less than 48 hours ago.- Service messages about a supergroup, channel, or forum topic creation can't be deleted.- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.- Bots can delete outgoing messages in private chats, groups, and supergroups.- Bots can delete incoming messages in private chats.- Bots granted can_post_messages permissions can delete outgoing messages in channels.- If the bot is an administrator of a group, it can delete any message there.- If the bot has the can_delete_messages administrator right in a supergroup or a channel, it can delete any message there.- If the bot has the can_manage_direct_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.Returns True on success.
  * @param {Object} params
  * @param {number|string} params.chat_id - Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
  * @param {number} params.message_id - Identifier of the message to delete
@@ -1890,7 +1911,7 @@ const setStickerEmojiList = tg("setStickerEmojiList");
  * Use this method to change search keywords assigned to a regular or custom emoji sticker. The sticker must belong to a sticker set created by the bot. Returns True on success.
  * @param {Object} params
  * @param {string} params.sticker - File identifier of the sticker
- * @param {string[]} [params.keywords] - A JSON-serialized list of 0-20 search keywords for the sticker with total length of up to 64 characters
+ * @param {string[]} [params.keywords] - A JSON-serialized list of 0-20 search keywords for the sticker with a total length of up to 64 characters
  */
 const setStickerKeywords = tg("setStickerKeywords");
 
@@ -1938,7 +1959,7 @@ const deleteStickerSet = tg("deleteStickerSet");
 /**
  * Use this method to send rich messages. If the message contains a block with a media element, then the bot must have the right to send the media to the chat. On success, the sent Message is returned.
  * @param {Object} params
- * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message will be sent. Bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.
+ * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the message will be sent. The bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.
  * @param {number|string} [params.chat_id] - Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
  * @param {number} [params.message_thread_id] - Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
  * @param {number} [params.direct_messages_topic_id] - Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
@@ -1960,7 +1981,7 @@ const sendRichMessage = tg("sendRichMessage");
  * @param {number} params.chat_id - Unique identifier for the target private chat
  * @param {number} [params.message_thread_id] - Unique identifier for the target message thread
  * @param {number} params.draft_id - Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.
- * @param {InputRichMessage} params.rich_message - The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL isn't supported.
+ * @param {InputRichMessage} params.rich_message - The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL aren't supported.
  * @param {boolean} [params.can_stop] - Pass True to show the user a button to stop further drafts. The bot will receive an Update “stopped_message_generation” if the user presses the button.
  * @param {boolean} [params.keep_on_stop] - Pass True to keep the draft in the chat when the button is pressed. The draft will still disappear after a short time or if the bot sends a message. To fully preserve the partial draft, the bot should send it as a new message.
  */
@@ -1986,14 +2007,14 @@ const answerInlineQuery = tg("answerInlineQuery");
  * @param {number} [params.direct_messages_topic_id] - Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
  * @param {string} params.title - Product name, 1-32 characters
  * @param {string} params.description - Product description, 1-255 characters
- * @param {string} params.payload - Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+ * @param {string} params.payload - Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
  * @param {string} [params.provider_token] - Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
  * @param {string} params.currency - Three-letter ISO 4217 currency code, see more on currencies. Pass “XTR” for payments in Telegram Stars.
  * @param {LabeledPrice[]} params.prices - Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
- * @param {number} [params.max_tip_amount] - The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
- * @param {number[]} [params.suggested_tip_amounts] - A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed max_tip_amount.
+ * @param {number} [params.max_tip_amount] - The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+ * @param {number[]} [params.suggested_tip_amounts] - A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
  * @param {string} [params.start_parameter] - Unique deep-linking parameter. If left empty, forwarded copies of the sent message will have a Pay button, allowing multiple users to pay directly from the forwarded message, using the same invoice. If non-empty, forwarded copies of the sent message will have a URL button with a deep link to the bot (instead of a Pay button), with the value used as the start parameter.
- * @param {string} [params.provider_data] - JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider.
+ * @param {string} [params.provider_data] - JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
  * @param {string} [params.photo_url] - URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service. People like it better when they see what they are paying for.
  * @param {number} [params.photo_size] - Photo size in bytes
  * @param {number} [params.photo_width] - Photo width
@@ -2021,14 +2042,14 @@ const sendInvoice = tg("sendInvoice");
  * @param {string} [params.business_connection_id] - Unique identifier of the business connection on behalf of which the link will be created. For payments in Telegram Stars only.
  * @param {string} params.title - Product name, 1-32 characters
  * @param {string} params.description - Product description, 1-255 characters
- * @param {string} params.payload - Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+ * @param {string} params.payload - Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
  * @param {string} [params.provider_token] - Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
  * @param {string} params.currency - Three-letter ISO 4217 currency code, see more on currencies. Pass “XTR” for payments in Telegram Stars.
  * @param {LabeledPrice[]} params.prices - Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
- * @param {number} [params.subscription_period] - The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must no exceed 10000 Telegram Stars.
- * @param {number} [params.max_tip_amount] - The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
- * @param {number[]} [params.suggested_tip_amounts] - A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed max_tip_amount.
- * @param {string} [params.provider_data] - JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider.
+ * @param {number} [params.subscription_period] - The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must not exceed 10000 Telegram Stars.
+ * @param {number} [params.max_tip_amount] - The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+ * @param {number[]} [params.suggested_tip_amounts] - A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
+ * @param {string} [params.provider_data] - JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
  * @param {string} [params.photo_url] - URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service.
  * @param {number} [params.photo_size] - Photo size in bytes
  * @param {number} [params.photo_width] - Photo width
@@ -2049,7 +2070,7 @@ const createInvoiceLink = tg("createInvoiceLink");
  * @param {string} params.shipping_query_id - Unique identifier for the query to be answered
  * @param {boolean} params.ok - Pass True if delivery to the specified address is possible and False if there are any problems (for example, if delivery to the specified address is not possible)
  * @param {ShippingOption[]} [params.shipping_options] - Required if ok is True. A JSON-serialized Array of available shipping options.
- * @param {string} [params.error_message] - Required if ok is False. Error message in human readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
+ * @param {string} [params.error_message] - Required if ok is False. Error message in human-readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
  */
 const answerShippingQuery = tg("answerShippingQuery");
 
@@ -2058,7 +2079,7 @@ const answerShippingQuery = tg("answerShippingQuery");
  * @param {Object} params
  * @param {string} params.pre_checkout_query_id - Unique identifier for the query to be answered
  * @param {boolean} params.ok - Specify True if everything is alright (goods are available, etc.) and the bot is ready to proceed with the order. Use False if there are any problems.
- * @param {string} [params.error_message] - Required if ok is False. Error message in human readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.
+ * @param {string} [params.error_message] - Required if ok is False. Error message in human-readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.
  */
 const answerPreCheckoutQuery = tg("answerPreCheckoutQuery");
 
@@ -2093,7 +2114,7 @@ const refundStarPayment = tg("refundStarPayment");
 const editUserStarSubscription = tg("editUserStarSubscription");
 
 /**
- * Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns True on success. Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
+ * Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns True on success. Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
  * @param {Object} params
  * @param {number} params.user_id - User identifier
  * @param {PassportElementError[]} params.errors - A JSON-serialized Array describing the errors
@@ -2117,7 +2138,7 @@ const setPassportDataErrors = tg("setPassportDataErrors");
 const sendGame = tg("sendGame");
 
 /**
- * Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned, otherwise True is returned. Returns an error, if the new score is not greater than the user's current score in the chat and force is False.
+ * Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new score is not greater than the user's current score in the chat and force is False.
  * @param {Object} params
  * @param {number} params.user_id - User identifier
  * @param {number} params.score - New score, must be non-negative
@@ -2239,6 +2260,7 @@ module.exports = {
   replaceManagedBotToken,
   getManagedBotAccessSettings,
   setManagedBotAccessSettings,
+  setMySettings,
   setMyCommands,
   deleteMyCommands,
   getMyCommands,
